@@ -1,0 +1,12 @@
+@EndUserText.label : 'Bill Header'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsd_bill_header {
+  key client : abap.clnt not null;
+  key billing_doc : abap.char(10) not null;
+  billing_date : abap.dats;
+  currency : abap.cuky;
+  is_cancelled : abap.char(1);
+}

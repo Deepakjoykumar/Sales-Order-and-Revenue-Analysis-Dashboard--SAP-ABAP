@@ -1,0 +1,18 @@
+@EndUserText.label : 'Bill Item'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsd_bill_item {
+  key client : abap.clnt not null;
+  key billing_doc : abap.char(10) not null;
+  key billing_item : abap.numc(6) not null;
+  sales_order : abap.char(10);
+  sales_item : abap.numc(6);
+  @Semantics.quantity.unitOfMeasure : 'zsd_bill_item.unit'
+  billed_qty : abap.quan(13,3);
+  unit : abap.unit(3);
+  @Semantics.amount.currencyCode : 'zsd_bill_item.currency'
+  billed_amount : abap.curr(15,2);
+  currency : abap.cuky;
+}

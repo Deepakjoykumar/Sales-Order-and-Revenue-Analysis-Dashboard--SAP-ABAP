@@ -1,0 +1,11 @@
+@EndUserText.label : 'Salesorg'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsd_salesorg {
+  key client : abap.clnt not null;
+  key sales_org : abap.char(4) not null;
+  sales_org_name : abap.char(50);
+  region : abap.char(30);
+}

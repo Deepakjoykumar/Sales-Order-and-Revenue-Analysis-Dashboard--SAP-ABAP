@@ -1,0 +1,12 @@
+@EndUserText.label : 'Material'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zsd_material {
+  key client : abap.clnt not null;
+  key material_id : abap.char(18) not null;
+  material_name : abap.char(60);
+  category : abap.char(30);
+  base_unit : abap.unit(3);
+}

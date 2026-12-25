@@ -1,0 +1,24 @@
+// Run from repository root with Node.js 18 or later.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const source = ['data','analytics'].map(n=>fs.readFileSync('webapp/'+n+'.js','utf8')).join('\n');
+const {demo,sampleRows,summarize} = Function(source+'\nreturn {demo,sampleRows,summarize}')();
+const rows = sampleRows(demo);
+const s = summarize(rows);
+assert.equal(s.total,400000);
+assert.equal(s.count,3);
+assert.equal(s.pending,2);
+assert.deepEqual(s.months,[['202601',300000],['202602',100000]]);
+assert.deepEqual(s.materials[0],['Laptop · EA',6]);
+assert.deepEqual(rows.orders.map(o=>o.BillingStatus),['Partially Billed','Fully Billed','Not Billed']);
+const split = structuredClone(demo);
+split.bill_header.push({...split.bill_header[0],billing_doc:'B1004'});
+split.bill_item.push({...split.bill_item[0],billing_doc:'B1004',billed_qty:4,billed_amount:200000});
+const updated = sampleRows(split);
+assert.equal(updated.orders[0].BillingStatus,'Fully Billed');
+assert.equal(summarize(updated).total,600000);
+assert.equal(summarize(updated).pending,1);
+split.so_item.push({...split.so_item[0],item_no:'000020'});
+assert.equal(summarize(sampleRows(split)).count,3);
+assert.equal(summarize(sampleRows(split)).pending,2);
+console.log('Passed sample totals, cancellation, split billing and multi-item checks.');

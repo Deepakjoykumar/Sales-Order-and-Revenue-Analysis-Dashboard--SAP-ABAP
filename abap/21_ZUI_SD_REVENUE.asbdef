@@ -1,0 +1,9 @@
+@EndUserText.label: 'Sales analytics'
+define service ZUI_SD_REVENUE {
+  expose ZC_SD_CUSTOMER_SALES as CustomerSales;
+  expose ZC_SD_MONTHLY_REVENUE as MonthlyRevenue;
+  expose ZC_SD_TOP_MATERIAL as TopMaterials;
+  expose ZC_SD_ORG_PERFORMANCE as OrganizationPerformance;
+  expose ZC_SD_BILL_STATUS as BillingStatus;
+  expose ZI_SD_REVENUE as RevenueDetails;
+}

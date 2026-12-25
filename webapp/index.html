@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales &amp; billing overview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f8;color:#142f48;font:15px system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:24px}header{background:#112e46;color:white}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{max-width:1150px;margin:auto;padding:18px 24px;letter-spacing:1px;font-size:12px}
+#mode{color:#73ead0}h1{font-size:30px;margin:0 0 6px;letter-spacing:-1px}p{margin:0 0 20px;color:#587085}
+section{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+#cards{grid-template-columns:repeat(4,1fr)}article{background:white;border:1px solid #dae4ec;border-radius:14px;padding:20px;min-width:0;overflow:auto}
+#cards article:first-child{background:#00695e;color:white}strong{display:block;font-size:28px;margin-top:7px}
+h2{font-size:17px;margin:0 0 16px}.track{background:#eef3f7;margin:6px 0 14px;border-radius:6px}
+.track div{background:#147cbe;height:9px;border-radius:6px}article:nth-child(even) .track div{background:#009581}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:11px 12px;border-top:1px solid #e8eef3}th{color:#557085;font-size:13px}
+select{padding:7px;border:1px solid #acbecd;border-radius:6px;color:inherit}
+td:last-child{font-weight:600;color:#8f5500}td.done{color:#007365}
+@media(max-width:760px){section{grid-template-columns:1fr}#cards{grid-template-columns:1fr 1fr}main,article{padding:12px}strong{font-size:21px}.row{flex-wrap:wrap}}
+</style>
+<header><nav><b>SD &nbsp; / &nbsp; SALES ANALYTICS</b><span id="mode">LOCAL DEMO</span></nav></header>
+<main>
+<h1>Sales &amp; billing overview</h1>
+<p id="note">All dates · Net invoiced sales in INR · Cancelled invoices excluded</p>
+<section id="cards"></section>
+<section id="charts"></section>
+<article><div class="row"><h2>Sales order items</h2>
+<label>Billing status &nbsp;<select id="status"><option value="">All items</option><option>Not Billed</option><option>Partially Billed</option><option>Fully Billed</option><option>Overbilled</option></select></label></div>
+<table><thead><tr><th>Order / item</th><th>Customer</th><th>Material</th><th>Ordered</th><th>Billed</th><th>Status</th></tr></thead><tbody></tbody></table></article>
+</main>
+<script src="data.js"></script><script src="analytics.js"></script><script src="app.js"></script>
+</html>
